@@ -1,0 +1,20 @@
+server:
+  # Solo escucha en la propia máquina salvo que se cambie a propósito.
+  address: ${RELEVO_DIRECCION:127.0.0.1}
+spring:
+  datasource:
+    url: ${RELEVO_DB_URL:jdbc:postgresql://localhost:5432/relevo}
+    username: ${RELEVO_DB_USUARIO:relevo}
+    password: ${RELEVO_DB_CLAVE:}
+  kafka:
+    bootstrap-servers: ${RELEVO_KAFKA:localhost:9092}
+    producer:
+      acks: all
+    consumer:
+      auto-offset-reset: earliest
+relevo:
+  clave-api: ${RELEVO_CLAVE_API}
+  destinos-permitidos: ${RELEVO_DESTINOS:localhost}
+  reintentos: 4
+  espera-inicial-ms: 1000
+  publicar-cada-ms: 500
